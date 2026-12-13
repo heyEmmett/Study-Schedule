@@ -6,20 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jadual Ulang Kaji</title>
 
+<!-- Browser tab icon -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+
 <style>
 :root {
   --green: #168747;
-  --dark-green: #116b39;
   --wood: #b9783e;
-  --wood-light: #e2a45c;
+  --woodlight: #e2a45c;
   --ink: #26372e;
   --muted: #68776d;
   --paper: #fffdf4;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -36,13 +37,10 @@ body {
   background: var(--paper);
   border: 9px solid var(--wood);
   border-radius: 17px;
-  box-shadow:
-    inset 0 0 0 3px var(--wood-light),
-    0 14px 0 #85532f,
-    0 22px 38px #245b4b55;
+  box-shadow: inset 0 0 0 3px var(--woodlight),
+              0 14px 0 #85532f,
+              0 22px 38px #245b4b55;
 }
-
-/* Papan hitam */
 
 .top {
   padding: 36px;
@@ -50,17 +48,6 @@ body {
   background: var(--green);
   border: 8px solid #17613a;
   box-shadow: inset 0 0 35px #064d2b66;
-  position: relative;
-}
-
-.top:after {
-  content: "✎   ✦   ▱";
-  position: absolute;
-  right: 35px;
-  bottom: 17px;
-  color: #d7efcf;
-  font-size: 22px;
-  letter-spacing: 9px;
 }
 
 .school-label {
@@ -101,11 +88,7 @@ h1 {
   font-size: 12px;
 }
 
-/* Kandungan */
-
-main {
-  padding: 27px 30px 32px;
-}
+main { padding: 27px 30px 32px; }
 
 .section-title {
   margin: 0 0 14px;
@@ -135,8 +118,6 @@ main {
 .math { background: #85b98b; }
 .chem { background: #e5b65d; }
 .phys { background: #81a9d1; }
-
-/* Jadual */
 
 .table-wrap {
   overflow-x: auto;
@@ -169,13 +150,8 @@ th {
   text-transform: uppercase;
 }
 
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-tbody tr:nth-child(even) {
-  background: #fbfcf7;
-}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #fbfcf7; }
 
 .date {
   white-space: nowrap;
@@ -183,17 +159,9 @@ tbody tr:nth-child(even) {
   font-weight: 800;
 }
 
-tbody td:nth-child(2) {
-  background: #e1f0df88;
-}
-
-tbody td:nth-child(3) {
-  background: #fff0cf88;
-}
-
-tbody td:nth-child(4) {
-  background: #e2edf788;
-}
+tbody td:nth-child(2) { background: #e1f0df88; }
+tbody td:nth-child(3) { background: #fff0cf88; }
+tbody td:nth-child(4) { background: #e2edf788; }
 
 .subject {
   display: block;
@@ -202,13 +170,9 @@ tbody td:nth-child(4) {
   font-weight: 800;
 }
 
-.topic {
-  color: #627166;
-}
+.topic { color: #627166; }
 
-/* Nota dan cara belajar */
-
-.night-note {
+.note {
   margin-top: 22px;
   padding: 15px 18px;
   color: #536454;
@@ -257,79 +221,33 @@ footer {
   text-align: center;
 }
 
-/* Paparan telefon */
-
-@media (max-width: 620px) {
-  body {
-    padding: 12px 8px 24px;
-  }
-
-  .page {
-    border-width: 6px;
-    border-radius: 12px;
-  }
-
-  .top {
-    padding: 28px 19px;
-    border-width: 6px;
-  }
-
-  .top:after {
-    right: 15px;
-    bottom: 10px;
-    font-size: 17px;
-  }
-
-  main {
-    padding: 22px 13px 25px;
-  }
-
-  .method {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    padding: 14px 12px;
-  }
+@media(max-width:620px) {
+  body { padding: 12px 8px 24px; }
+  .page { border-width: 6px; border-radius: 12px; }
+  .top { padding: 28px 19px; border-width: 6px; }
+  main { padding: 22px 13px 25px; }
+  .method { grid-template-columns: 1fr; }
+  footer { padding: 14px 12px; }
 }
 
 @media print {
-  body {
-    padding: 0;
-    background: white;
-  }
-
-  .page {
-    max-width: none;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .table-wrap {
-    overflow: visible;
-  }
-
-  table {
-    min-width: 0;
-  }
+  body { padding: 0; background: white; }
+  .page { max-width: none; border: 0; box-shadow: none; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="page">
 
 <header class="top">
   <p class="school-label">Study Board · Form 4 Revision</p>
-
   <h1>Jadual Ulang Kaji</h1>
-
   <p class="subtitle">
-    Persediaan ke Tingkatan 5 ·
-    14 Disember 2026 – 2 Januari 2027
+    Persediaan ke Tingkatan 5 · 14 Disember 2026 – 2 Januari 2027
   </p>
-
   <div class="rule">
     <span class="chip">08:00 – 10:00 · Pagi</span>
     <span class="chip">15:00 – 17:00 · Petang</span>
@@ -338,7 +256,6 @@ footer {
 </header>
 
 <main>
-
 <h2 class="section-title">Papan jadual harian</h2>
 
 <div class="legend">
@@ -348,7 +265,6 @@ footer {
 </div>
 
 <div class="table-wrap">
-
 <table>
 <thead>
 <tr>
@@ -360,7 +276,6 @@ footer {
 </thead>
 
 <tbody>
-
 <tr>
 <td class="date">14–15 Dis</td>
 <td><span class="subject">Add Maths</span><span class="topic">Bab 2 · Fungsi Kuadratik</span></td>
@@ -430,48 +345,34 @@ footer {
 <td><span class="subject">Kimia</span><span class="topic">Latihan dan ujian semua bab</span></td>
 <td><span class="subject">Fizik</span><span class="topic">Ujian semua bab</span></td>
 </tr>
-
 </tbody>
 </table>
 </div>
 
-<div class="night-note">
-  <strong>Nota:</strong>
-  Setiap bab dipelajari selama dua hari.
-  Hari pertama untuk memahami konsep dan contoh;
-  hari kedua untuk latihan, soalan mencabar
-  dan semakan kesalahan.
+<div class="note">
+<strong>Nota:</strong>
+Setiap bab dipelajari selama dua hari.
+Hari pertama untuk memahami konsep dan contoh;
+hari kedua untuk latihan, soalan mencabar dan semakan kesalahan.
 </div>
 
-<h2 class="section-title" style="margin-top:26px;">
-  Cara belajar
-</h2>
+<h2 class="section-title" style="margin-top:26px">Cara belajar</h2>
 
 <div class="method">
-
 <div class="method-card">
-  <h3>Hari pertama · Faham</h3>
-  <p>
-    Baca konsep, buat nota ringkas,
-    pelajari contoh soalan dan
-    kenal pasti formula penting.
-  </p>
+<h3>Hari pertama · Faham</h3>
+<p>Baca konsep, buat nota ringkas, pelajari contoh soalan dan kenal pasti formula penting.</p>
 </div>
 
 <div class="method-card">
-  <h3>Hari kedua · Kuasai</h3>
-  <p>
-    Buat latihan mudah hingga sukar,
-    jawab tanpa nota dan
-    semak kesalahan.
-  </p>
+<h3>Hari kedua · Kuasai</h3>
+<p>Buat latihan mudah hingga sukar, jawab tanpa nota dan semak kesalahan.</p>
 </div>
-
 </div>
 </main>
 
 <footer>
-  FORM 4 REVISION BOARD · SMALL STEPS, SOLID FOUNDATIONS
+FORM 4 REVISION BOARD · SMALL STEPS, SOLID FOUNDATIONS
 </footer>
 
 </div>
