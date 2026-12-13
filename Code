@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadual Ulang Kaji</title>
+
+<style>
+:root {
+  --green: #168747;
+  --dark-green: #116b39;
+  --wood: #b9783e;
+  --wood-light: #e2a45c;
+  --ink: #26372e;
+  --muted: #68776d;
+  --paper: #fffdf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px 16px 42px;
+  background: #75b7a4;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1080px;
+  margin: auto;
+  overflow: hidden;
+  background: var(--paper);
+  border: 9px solid var(--wood);
+  border-radius: 17px;
+  box-shadow:
+    inset 0 0 0 3px var(--wood-light),
+    0 14px 0 #85532f,
+    0 22px 38px #245b4b55;
+}
+
+/* Papan hitam */
+
+.top {
+  padding: 36px;
+  color: #fff9df;
+  background: var(--green);
+  border: 8px solid #17613a;
+  box-shadow: inset 0 0 35px #064d2b66;
+  position: relative;
+}
+
+.top:after {
+  content: "✎   ✦   ▱";
+  position: absolute;
+  right: 35px;
+  bottom: 17px;
+  color: #d7efcf;
+  font-size: 22px;
+  letter-spacing: 9px;
+}
+
+.school-label {
+  margin: 0 0 10px;
+  color: #d4edc9;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(29px, 4.5vw, 45px);
+  font-weight: 900;
+  text-shadow: 2px 2px 0 #0b6535;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #e3f2dd;
+  font-size: 14px;
+}
+
+.rule {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 12px;
+  color: #fff9e9;
+  background: #ffffff17;
+  border: 1px dashed #d6edce;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Kandungan */
+
+main {
+  padding: 27px 30px 32px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  color: #286746;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.math { background: #85b98b; }
+.chem { background: #e5b65d; }
+.phys { background: #81a9d1; }
+
+/* Jadual */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 2px solid #c6d6c7;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #e3e9df;
+}
+
+table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: #fffefa;
+}
+
+th, td {
+  padding: 14px 13px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e7ece3;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+th {
+  color: white;
+  background: #43865e;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+  background: #fbfcf7;
+}
+
+.date {
+  white-space: nowrap;
+  color: #38644a;
+  font-weight: 800;
+}
+
+tbody td:nth-child(2) {
+  background: #e1f0df88;
+}
+
+tbody td:nth-child(3) {
+  background: #fff0cf88;
+}
+
+tbody td:nth-child(4) {
+  background: #e2edf788;
+}
+
+.subject {
+  display: block;
+  margin-bottom: 4px;
+  color: #315c40;
+  font-weight: 800;
+}
+
+.topic {
+  color: #627166;
+}
+
+/* Nota dan cara belajar */
+
+.night-note {
+  margin-top: 22px;
+  padding: 15px 18px;
+  color: #536454;
+  background: #f5f0d9;
+  border: 2px dashed #d4c58e;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.method {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 17px;
+}
+
+.method-card {
+  padding: 16px;
+  border: 2px solid #d9e5d6;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 0 #e7eee4;
+}
+
+.method-card h3 {
+  margin: 0 0 7px;
+  color: #34734d;
+  font-size: 14px;
+}
+
+.method-card p {
+  margin: 0;
+  color: #68756c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+footer {
+  padding: 15px 30px;
+  color: #e9f4e7;
+  background: #287448;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Paparan telefon */
+
+@media (max-width: 620px) {
+  body {
+    padding: 12px 8px 24px;
+  }
+
+  .page {
+    border-width: 6px;
+    border-radius: 12px;
+  }
+
+  .top {
+    padding: 28px 19px;
+    border-width: 6px;
+  }
+
+  .top:after {
+    right: 15px;
+    bottom: 10px;
+    font-size: 17px;
+  }
+
+  main {
+    padding: 22px 13px 25px;
+  }
+
+  .method {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 14px 12px;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .page {
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  table {
+    min-width: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="top">
+  <p class="school-label">Study Board · Form 4 Revision</p>
+
+  <h1>Jadual Ulang Kaji</h1>
+
+  <p class="subtitle">
+    Persediaan ke Tingkatan 5 ·
+    14 Disember 2026 – 2 Januari 2027
+  </p>
+
+  <div class="rule">
+    <span class="chip">08:00 – 10:00 · Pagi</span>
+    <span class="chip">15:00 – 17:00 · Petang</span>
+    <span class="chip">20:00 – 22:00 · Malam</span>
+  </div>
+</header>
+
+<main>
+
+<h2 class="section-title">Papan jadual harian</h2>
+
+<div class="legend">
+  <span><i class="dot math"></i>Add Maths</span>
+  <span><i class="dot chem"></i>Kimia</span>
+  <span><i class="dot phys"></i>Fizik</span>
+</div>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+  <th>Tarikh</th>
+  <th>08:00 – 10:00<br>Pagi</th>
+  <th>15:00 – 17:00<br>Petang</th>
+  <th>20:00 – 22:00<br>Malam</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td class="date">14–15 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 2 · Fungsi Kuadratik</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 3 · Konsep Mol, Formula dan Persamaan Kimia</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 2 · Daya dan Gerakan I</span></td>
+</tr>
+
+<tr>
+<td class="date">16–17 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 3 · Sistem Persamaan</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 5 · Ikatan Kimia</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 5 · Gelombang</span></td>
+</tr>
+
+<tr>
+<td class="date">18–19 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 4 · Indeks, Surd dan Logaritma</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 6 · Asid, Bes dan Garam</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 6 · Cahaya dan Optik</span></td>
+</tr>
+
+<tr>
+<td class="date">20–21 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 7 · Geometri Koordinat</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 7 · Kadar Tindak Balas</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 4 · Haba</span></td>
+</tr>
+
+<tr>
+<td class="date">22–23 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 8 · Vektor</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 4 · Jadual Berkala Unsur</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 3 · Kegravitian</span></td>
+</tr>
+
+<tr>
+<td class="date">24–25 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 9 · Penyelesaian Segi Tiga</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 2 · Jirim dan Struktur Atom</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Bab 1 · Pengukuran</span></td>
+</tr>
+
+<tr>
+<td class="date">26–27 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 1 · Fungsi</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 8 · Bahan Buatan dalam Industri</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Ulang kaji semua bab</span></td>
+</tr>
+
+<tr>
+<td class="date">28–29 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 5 · Janjang</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Bab 1 · Pengenalan kepada Kimia</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Latihan semua bab</span></td>
+</tr>
+
+<tr>
+<td class="date">30–31 Dis</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 6 · Hukum Linear</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Latihan semua bab</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Ulang kaji dan semak kesalahan</span></td>
+</tr>
+
+<tr>
+<td class="date">1–2 Jan</td>
+<td><span class="subject">Add Maths</span><span class="topic">Bab 10 · Nombor Indeks</span></td>
+<td><span class="subject">Kimia</span><span class="topic">Latihan dan ujian semua bab</span></td>
+<td><span class="subject">Fizik</span><span class="topic">Ujian semua bab</span></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="night-note">
+  <strong>Nota:</strong>
+  Setiap bab dipelajari selama dua hari.
+  Hari pertama untuk memahami konsep dan contoh;
+  hari kedua untuk latihan, soalan mencabar
+  dan semakan kesalahan.
+</div>
+
+<h2 class="section-title" style="margin-top:26px;">
+  Cara belajar
+</h2>
+
+<div class="method">
+
+<div class="method-card">
+  <h3>Hari pertama · Faham</h3>
+  <p>
+    Baca konsep, buat nota ringkas,
+    pelajari contoh soalan dan
+    kenal pasti formula penting.
+  </p>
+</div>
+
+<div class="method-card">
+  <h3>Hari kedua · Kuasai</h3>
+  <p>
+    Buat latihan mudah hingga sukar,
+    jawab tanpa nota dan
+    semak kesalahan.
+  </p>
+</div>
+
+</div>
+</main>
+
+<footer>
+  FORM 4 REVISION BOARD · SMALL STEPS, SOLID FOUNDATIONS
+</footer>
+
+</div>
+</body>
+</html>
